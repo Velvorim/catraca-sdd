@@ -1,0 +1,13 @@
+{
+  "project": "catraca",
+  "updated": "2026-12-12",
+  "features": {
+    "F01": { "name": "Plataforma e contas", "wave": 1, "status": "implementing", "branch": "main", "latestReport": null },
+    "F02": { "name": "Gestão de eventos", "wave": 2, "status": "spec_ready", "branch": null, "latestReport": null },
+    "F03": { "name": "Compra e gateway", "wave": 3, "status": "spec_ready", "branch": null, "latestReport": null },
+    "F04": { "name": "API de parceiros", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null },
+    "F05": { "name": "Check-in e painel", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null },
+    "F06": { "name": "Cancelamento", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null }
+  },
+  "statusValues": ["spec_ready", "implementing", "in_review", "needs_fix", "done"]
+}
