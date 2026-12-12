@@ -19,7 +19,7 @@ hasnt(){ if printf '%s' "$2" | grep -qF -- "$3"; then bad "$1 — não deveria c
 step() { printf '\n\033[1m[%3ss] %s\033[0m\n' "$(( $(date +%s) - T0 ))" "$1"; }
 json() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{let o;try{o=JSON.parse(s)}catch{return console.log("")}const v=process.argv[1].split(".").reduce((a,k)=>a==null?a:a[k],o);console.log(v===undefined?"":typeof v==="object"?JSON.stringify(v):v)})' "$1"; }
 listed(){ node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).find(e=>e.id===process.argv[1]);console.log(e?process.argv[2].split(",").map(k=>e[k]).join(" "):"ausente")})' "$1" "$2"; }
-date_in(){ node -e 'const d=new Date(Date.now()+Number(process.argv[1])*864e5-3*3600e3);console.log(d.toISOString().slice(0,10)+"T20:00")' "$1"; }
+date_in(){ node -e 'const d=new Date(Date.now()+Number(process.argv[1])*864e5-3*3600e3);console.log(d.toISOString().slice(0,10)+"T20:00")' -- "$1"; }
 wait_until(){ local t=$1; while [ "$(date +%s)" -lt "$t" ]; do sleep 1; done; }
 
 login()  { curl -s -c "$TMP/$1" -o /dev/null -w '%{http_code}' --data-urlencode "email=$2" --data-urlencode "password=$3" "$WEB/login"; }
@@ -38,7 +38,7 @@ buy_api(){ curl -s -X POST "$API/api/partner/events/$1/purchases" -H "X-Api-Key:
     -d "{\"buyerEmail\":\"$2\",\"cardNumber\":\"$3\"}" -w '\n%{http_code}'; }
 ticket() { curl -s -H "X-Api-Key: $KEY" "$API/api/partner/tickets/$1"; }
 card_of(){ get "$1" / | tr '\n' ' ' | grep -o "data-event-id=\"$2\".*" | sed 's#</article>.*##'; }
-my_row() { get "$1" /my-tickets | tr '\n' ' ' | grep -o "<tr><td>$2</td>[^\n]*" | sed 's#</tr>.*##'; }
+my_row() { get "$1" /my-tickets | tr '\n' ' ' | grep -oE "<tr><td>$2</td><td>[^<]*</td><td class=\"status\">[^<]*</td><td><code>[^<]*</code>"; }
 
 SUF=$(date +%H%M%S)
 step "Contas da seed"
@@ -159,8 +159,8 @@ step "15. Rajadas de 30 compras simultâneas (E4, E5)"
 for n in 4 5; do
   read -r st EV <<<"$(create a "E$n Fluxo $SUF" 30 5 10,00)"; publish a "$EV" >/dev/null
   OUT=$(seq 30 | xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$EV/purchases" \
-    -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c | tr -s ' ' | tr '\n' ';')
-  eq "E$n: 5×202 e 25×409" "$OUT" " 5 202; 25 409;"
+    -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c | awk '{printf "%s %s;", $1, $2}')
+  eq "E$n: 5×202 e 25×409" "$OUT" "5 202;25 409;"
   sleep 7
   P=$(panel "$EV"); has "E$n painel Confirmados 5" "$P" "Confirmados: 5"; has "E$n painel Vagas 0" "$P" "Vagas disponíveis: 0"
 done

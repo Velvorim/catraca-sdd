@@ -24,7 +24,7 @@ services:
       PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-parceiro-local}
       GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
     ports:
-      - "3000:3000"
+      - "${WEB_PORT:-3000}:3000"
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health || exit 1"]
       interval: 2s
