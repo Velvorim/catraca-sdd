@@ -1,6 +1,7 @@
 import express from 'express';
 import { authRouter, currentUser, requireRole } from './auth.js';
 import { page, send } from './views.js';
+import { eventsRouter } from './events.js';
 
 export function createApp() {
   const app = express();
@@ -16,6 +17,8 @@ export function createApp() {
 
   // Toda a área do organizador passa por esta guarda (R13); as features montam rotas abaixo dela.
   app.use('/org', requireRole('organizer'));
+
+  app.use('/org', eventsRouter);
 
   // Rotas das features entram aqui.
 

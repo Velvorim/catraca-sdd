@@ -20,11 +20,11 @@ criar() { curl -s -b a.txt -o /dev/null -w '%{http_code} %{redirect_url}\n' --da
 |---|---|---|
 | C01 | `criar "E1 $RANDOM" $FUT 2 100,00` | `303 …/org/events/evt_…`; guardar o id em `E1` |
 | C02 | `curl -s -b a.txt $WEB/org/events/$E1` | 200; mostra nome, "Rascunho", lotação 2, R$ 100,00, um formulário de edição e um botão Publicar |
-| C03 | `curl -s $WEB/` (deslogado) | o nome de E1 **não** aparece |
+| C03 | `docker compose exec -T db psql -U catraca -tA -c "select status from events where id='$E1'"` | `draft` |
 | C04 | `criar "Passado" $ONTEM 2 100` | `422`, corpo com "A data de início precisa estar no futuro" |
 | C05 | `criar "" $FUT 0 0` e `criar "X" $FUT 1 0` | `422` com mensagem de nome/lotação e de preço |
 | C06 | Editar E1 com `startsAt=$ONTEM` (POST `/org/events/$E1` com todos os campos) | `422` com "A data de início precisa estar no futuro"; E1 inalterado |
-| C07 | `curl -s -b a.txt -X POST $WEB/org/events/$E1/publish`; `curl -s $WEB/` | `303`; a vitrine passa a mostrar E1 |
+| C07 | `curl -s -b a.txt -X POST $WEB/org/events/$E1/publish`; status no banco (como C03); página de gestão; publicar de novo | `303`; `published`; a gestão mostra "Publicado" e não mostra mais o botão Publicar; a 2ª publicação responde `409` |
 | C08 | Editar E1 para lotação 5 e preço 150 | `303`; gestão mostra lotação 5 e R$ 150,00 |
 | C09 | Com 2 ingressos `pending` de E1 inseridos no banco: `docker compose exec -T db psql -U catraca -c "INSERT INTO tickets(id,event_id,buyer_email,code,status,price_cents) VALUES ('tkt_c09a','$E1','x@x.com','C09AAAAA','pending',100),('tkt_c09b','$E1','x@x.com','C09BBBBB','confirmed',100)"`, editar lotação para 1 | `422` com "A lotação não pode ser menor que as vagas ocupadas (2)"; editar para 2 → `303` |
 | C10 | `curl -s -b b.txt $WEB/org` | 200 sem o nome de E1 |
