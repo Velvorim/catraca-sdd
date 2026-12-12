@@ -1,7 +1,8 @@
 // Gates: sintaxe + testes automatizados num Postgres descartável (projeto compose separado).
 import { spawnSync } from 'node:child_process';
 
-const compose = ['compose', '-f', 'compose.gates.yaml'];
+// GATES_PROJECT permite rodar gates em paralelo (ex.: um por worktree) sem colisão.
+const compose = ['compose', '-f', 'compose.gates.yaml', '-p', process.env.GATES_PROJECT || 'catraca-gates'];
 const run = (args) => spawnSync('docker', [...compose, ...args], { stdio: 'inherit' }).status;
 
 const code = run(['up', '--build', '--attach', 'tests', '--abort-on-container-exit', '--exit-code-from', 'tests']);
