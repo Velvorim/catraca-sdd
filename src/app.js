@@ -3,6 +3,7 @@ import { authRouter, currentUser, requireRole } from './auth.js';
 import { page, send } from './views.js';
 import { eventsRouter } from './events.js';
 import { storefrontRouter } from './storefront.js';
+import { cancelRouter } from './cancel.js';
 
 export function createApp() {
   const app = express();
@@ -24,6 +25,7 @@ export function createApp() {
   app.use(storefrontRouter);
 
   // Rotas das features entram aqui.
+  app.use('/org', cancelRouter);
 
   app.use((req, res) => send(res, 404, page(req, 'Página não encontrada', '<p>Nada por aqui.</p>')));
   app.use((err, req, res, _next) => {
