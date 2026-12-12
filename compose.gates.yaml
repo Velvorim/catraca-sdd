@@ -1,0 +1,25 @@
+name: catraca-gates
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+      PARTNER_API_KEY: chave-de-teste
+      GATEWAY_DELAY_SCALE: "0.01"
+    command: ["sh", "-c", "for f in $$(find src tests -name '*.js'); do node --check $$f || exit 1; done && node --test --test-concurrency=1 --test-reporter=spec 'tests/*.test.js'"]
