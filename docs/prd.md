@@ -122,7 +122,7 @@ Formato: `ID — descrição (regras)`. Os critérios `CF-xx` são cross-feature
 ### F02 — Gestão de eventos
 - **F02-01** — Organizador cria evento com nome, data/hora, local, lotação ≥ 1 e preço > 0; dados inválidos são rejeitados (R01).
 - **F02-02** — Data de início no passado é rejeitada ao criar e ao editar (R01).
-- **F02-03** — Evento nasce rascunho; rascunho não aparece na vitrine; após publicar, aparece (R02).
+- **F02-03** — Evento nasce rascunho; só a publicação o torna `published` (o status que a vitrine e a API filtram; a exibição na vitrine é verificada em CF-03 e na API em CF-05) (R02).
 - **F02-04** — Cada evento tem página de gestão em `/org/events/:id`, onde se edita e publica (R04).
 - **F02-05** — Reduzir a lotação abaixo das vagas ocupadas é rejeitado; aumentar é aceito (R03, R05).
 - **F02-06** — Organizador B não vê evento de A na lista nem pelo endereço direto (nenhum nome, número ou ingresso) (R13).
