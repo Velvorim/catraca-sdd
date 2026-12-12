@@ -4,12 +4,14 @@ import { page, send } from './views.js';
 import { eventsRouter } from './events.js';
 import { storefrontRouter } from './storefront.js';
 import { checkinRouter } from './checkin.js';
+import { partnerRouter } from './partner.js';
 
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
 
   // Rotas JSON (API de parceiros) entram aqui, antes do parser de formulário.
+  app.use('/api/partner', partnerRouter);
 
   app.use(express.urlencoded({ extended: false }));
   app.use((req, _res, next) => { req.body ??= {}; next(); });
