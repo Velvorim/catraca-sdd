@@ -66,8 +66,9 @@ um arquivo por avaliação, nunca alterados depois do commit).
 | F05 Check-in e painel | [#3](https://github.com/Velvorim/catraca-sdd/pull/3) | `feat/F05` · `../catraca-F05` |
 | F06 Cancelamento | [#1](https://github.com/Velvorim/catraca-sdd/pull/1) | `feat/F06` · `../catraca-F06` |
 
-Os três agentes rodaram ao mesmo tempo (primeiros commits às 21:58:11, 21:58:18 e 21:58:26 UTC; últimos
-às 21:58:54, 21:59:20 e 21:59:20 UTC). Os conflitos em `src/app.js` (imports e montagem de rotas) foram
+Os três agentes rodaram ao mesmo tempo: primeiros commits às 21:58:11 (F06), 21:58:18 (F05) e 21:58:26 UTC
+(F04); últimos commits dos PRs às 21:59:20 (F04), 22:00:29 (F05, merge da main) e 22:01:18 UTC (F06, merge
+da main). Os conflitos em `src/app.js` (imports e montagem de rotas) foram
 resolvidos nos commits de merge da main em `feat/F05` e `feat/F06`.
 
 ## Decisões
