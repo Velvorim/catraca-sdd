@@ -24,7 +24,7 @@ comprar() { api -X POST "$API/api/partner/events/$1/purchases" -H 'Content-Type:
 | C07 | `comprar $Y1 x@example.com 4000000000000001`; em ≤ 5 s consultar | `confirmed`; `availableSeats` 0 |
 | C08 | Antes de 30 s do C05: `comprar $Y1 y@example.com 4000000000000001` | `409` `{"error":"sold_out"}` |
 | C09 | 45 s depois do C05: consultar o ingresso do C05 e a listagem | `declined`; `availableSeats` 1 |
-| C10 | Ordem dos erros: `comprar $Y1 x@example.com 123` com Y1 esgotado; `comprar evt_inexistente x@example.com 123`; `comprar evt_inexistente x@example.com 4000000000000001`; corpo `{}`; corpo `não-json`; `buyerEmail` `sem-arroba` | `422 invalid_request`, `422 invalid_request`, `404 event_not_available`, `422`, `422`, `422` |
+| C10 | (rode logo depois do C08, antes do C09, enquanto Y1 está esgotado) Ordem dos erros: `comprar $Y1 x@example.com 123` com Y1 esgotado; `comprar evt_inexistente x@example.com 123`; `comprar evt_inexistente x@example.com 4000000000000001`; corpo `{}`; corpo `não-json`; `buyerEmail` `sem-arroba` | `422 invalid_request`, `422 invalid_request`, `404 event_not_available`, `422`, `422`, `422` |
 | C11 | `api $API/api/partner/tickets/tkt_nao_existe` | `404` `{"error":"ticket_not_found"}` |
 | C12 | Rajada: evento novo lotação 5 publicado; `seq 30 \| xargs -P 30 -I{} curl -s -o /dev/null -w "%{http_code}\n" -X POST "$API/api/partner/events/$E/purchases" -H "X-Api-Key: $KEY" -H "Content-Type: application/json" -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' \| sort \| uniq -c` | `5 202` e `25 409` |
 | C13 | Repetir C12 em outro evento novo (2ª rodada) e depois em mais três | sempre `5 202` / `25 409`; após 10 s a listagem mostra `availableSeats` 0 |

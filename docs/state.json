@@ -2,12 +2,73 @@
   "project": "catraca",
   "updated": "2026-12-12",
   "features": {
-    "F01": { "name": "Plataforma e contas", "wave": 1, "status": "implementing", "branch": "main", "latestReport": null },
-    "F02": { "name": "Gestão de eventos", "wave": 2, "status": "spec_ready", "branch": null, "latestReport": null },
-    "F03": { "name": "Compra e gateway", "wave": 3, "status": "spec_ready", "branch": null, "latestReport": null },
-    "F04": { "name": "API de parceiros", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null },
-    "F05": { "name": "Check-in e painel", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null },
-    "F06": { "name": "Cancelamento", "wave": 4, "status": "spec_ready", "branch": null, "latestReport": null }
+    "F01": {
+      "name": "Plataforma e contas",
+      "wave": 1,
+      "status": "done",
+      "branch": "feat/F01",
+      "latestReport": "docs/features/F01-plataforma/reports/2026-12-12-1857-695e944.md",
+      "verdict": "APROVADO",
+      "reportsCount": 2
+    },
+    "F02": {
+      "name": "Gestão de eventos",
+      "wave": 2,
+      "status": "done",
+      "branch": "feat/F02",
+      "latestReport": "docs/features/F02-eventos/reports/2026-12-12-1900-af9705a.md",
+      "verdict": "APROVADO",
+      "reportsCount": 1
+    },
+    "F03": {
+      "name": "Compra e gateway",
+      "wave": 3,
+      "status": "done",
+      "branch": "feat/F03",
+      "latestReport": "docs/features/F03-compra/reports/2026-12-12-1915-96ffdaa.md",
+      "verdict": "APROVADO",
+      "reportsCount": 1
+    },
+    "F04": {
+      "name": "API de parceiros",
+      "wave": 4,
+      "status": "done",
+      "branch": "feat/F04",
+      "latestReport": "docs/features/F04-api-parceiros/reports/2026-12-12-1915-96ffdaa.md",
+      "verdict": "APROVADO",
+      "reportsCount": 1,
+      "pr": "https://github.com/Velvorim/catraca-sdd/pull/2"
+    },
+    "F05": {
+      "name": "Check-in e painel",
+      "wave": 4,
+      "status": "done",
+      "branch": "feat/F05",
+      "latestReport": "docs/features/F05-checkin-painel/reports/2026-12-12-1914-96ffdaa.md",
+      "verdict": "APROVADO",
+      "reportsCount": 1,
+      "pr": "https://github.com/Velvorim/catraca-sdd/pull/3"
+    },
+    "F06": {
+      "name": "Cancelamento",
+      "wave": 4,
+      "status": "done",
+      "branch": "feat/F06",
+      "latestReport": "docs/features/F06-cancelamento/reports/2026-12-12-1915-96ffdaa.md",
+      "verdict": "APROVADO",
+      "reportsCount": 1,
+      "pr": "https://github.com/Velvorim/catraca-sdd/pull/1"
+    }
   },
-  "statusValues": ["spec_ready", "implementing", "in_review", "needs_fix", "done"]
+  "statusValues": [
+    "spec_ready",
+    "implementing",
+    "in_review",
+    "needs_fix",
+    "done"
+  ],
+  "integration": {
+    "flow": "scripts/fluxo.sh",
+    "lastRun": "main, clone limpo — ver commit seguinte"
+  }
 }
