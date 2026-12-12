@@ -2,6 +2,7 @@ import express from 'express';
 import { authRouter, currentUser, requireRole } from './auth.js';
 import { page, send } from './views.js';
 import { eventsRouter } from './events.js';
+import { storefrontRouter } from './storefront.js';
 
 export function createApp() {
   const app = express();
@@ -19,6 +20,8 @@ export function createApp() {
   app.use('/org', requireRole('organizer'));
 
   app.use('/org', eventsRouter);
+
+  app.use(storefrontRouter);
 
   // Rotas das features entram aqui.
 
