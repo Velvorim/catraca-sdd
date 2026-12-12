@@ -3,6 +3,7 @@ import { authRouter, currentUser, requireRole } from './auth.js';
 import { page, send } from './views.js';
 import { eventsRouter } from './events.js';
 import { storefrontRouter } from './storefront.js';
+import { checkinRouter } from './checkin.js';
 import { partnerRouter } from './partner.js';
 
 export function createApp() {
@@ -22,6 +23,7 @@ export function createApp() {
   app.use('/org', requireRole('organizer'));
 
   app.use('/org', eventsRouter);
+  app.use('/org', checkinRouter);
 
   app.use(storefrontRouter);
 
