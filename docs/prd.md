@@ -61,7 +61,7 @@ contrato fixo do brief, autenticação por `X-Api-Key`.
 
 ### F05 — Check-in e painel
 Bloco de check-in e painel na página de gestão.
-- **Provides:** `checkIn(eventId, code)` com as mensagens de R10; `panel(eventId)` com os números de R12.
+- **Provides:** `checkIn(eventId, code)` com as mensagens de R10; `panel(event)` com os números de R12.
 - **Consumes:** F01 (guarda de papel), F02 (`getOwnedEvent`, `manageSections`, `seats`), F03 (ingressos,
   `price_cents`, status).
 
