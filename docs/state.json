@@ -7,9 +7,9 @@
       "wave": 1,
       "status": "done",
       "branch": "feat/F01",
-      "latestReport": "docs/features/F01-plataforma/reports/2026-12-12-1857-695e944.md",
+      "latestReport": "docs/features/F01-plataforma/reports/2026-12-12-2128-65e779c.md",
       "verdict": "APROVADO",
-      "reportsCount": 2
+      "reportsCount": 3
     },
     "F02": {
       "name": "Gestão de eventos",
@@ -25,18 +25,18 @@
       "wave": 3,
       "status": "done",
       "branch": "feat/F03",
-      "latestReport": "docs/features/F03-compra/reports/2026-12-12-1915-96ffdaa.md",
+      "latestReport": "docs/features/F03-compra/reports/2026-12-12-2130-65e779c.md",
       "verdict": "APROVADO",
-      "reportsCount": 1
+      "reportsCount": 2
     },
     "F04": {
       "name": "API de parceiros",
       "wave": 4,
       "status": "done",
       "branch": "feat/F04",
-      "latestReport": "docs/features/F04-api-parceiros/reports/2026-12-12-1915-96ffdaa.md",
+      "latestReport": "docs/features/F04-api-parceiros/reports/2026-12-12-2130-65e779c.md",
       "verdict": "APROVADO",
-      "reportsCount": 1,
+      "reportsCount": 2,
       "pr": "https://github.com/Velvorim/catraca-sdd/pull/2"
     },
     "F05": {
@@ -69,6 +69,6 @@
   ],
   "integration": {
     "flow": "scripts/fluxo.sh",
-    "lastRun": "main, clone limpo — ver commit seguinte"
+    "lastRun": "auditoria independente em clone limpo do GitHub: passos 1–18 OK"
   }
 }
