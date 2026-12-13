@@ -31,11 +31,15 @@ O número completo do cartão nunca é gravado; só os 4 últimos dígitos.
 
 | Final | Resultado | Atraso |
 |---|---|---|
-| 0001 | approved | 2–5 s |
-| 0002 | declined | 2–5 s |
+| 0001 | approved | 2–4,5 s |
+| 0002 | declined | 2–4,5 s |
 | 0003 | approved | 30–40 s |
 | 0004 | declined | 30–40 s |
-| outro | declined | 2–5 s |
+| outro | declined | 2–4,5 s |
+
+As respostas rápidas usam 2–4,5 s, dentro da faixa de 2–5 s do brief, para que o critério "confirmado em
+até 5 s" tenha folga para o tempo de rede e de banco (a auditoria observou uma confirmação em exatos 5 s
+com o sorteio em 2–5 s).
 
 Atraso × `GATEWAY_DELAY_SCALE` (padrão 1; testes usam 0.01). É o único ponto de troca por um gateway
 real (fora de escopo).

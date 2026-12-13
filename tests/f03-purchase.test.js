@@ -33,9 +33,9 @@ const occupied = async (eventId) => (await pool.query(
 test('gateway simulado segue a tabela do brief', () => {
   const scale = Number(process.env.GATEWAY_DELAY_SCALE ?? 1);
   for (const [card, result, min, max] of [
-    ['4000000000000001', 'approved', 2, 5], ['4000000000000002', 'declined', 2, 5],
+    ['4000000000000001', 'approved', 2, 4.5], ['4000000000000002', 'declined', 2, 4.5],
     ['4000000000000003', 'approved', 30, 40], ['4000000000000004', 'declined', 30, 40],
-    ['4000000000000009', 'declined', 2, 5],
+    ['4000000000000009', 'declined', 2, 4.5],
   ]) {
     for (let i = 0; i < 20; i++) {
       const p = plan(card);
